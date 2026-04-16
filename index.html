@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>やきいも | AI活用クリエイター</title>
+<meta name="description" content="AIの力で、あなたの「やりたい」を形にします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fafafa;
+  --bg2:#f0f0f0;
+  --bg3:#e8e8e8;
+  --text:#1a1a1a;
+  --text2:#555;
+  --text3:#888;
+  --accent:#1a1a1a;
+  --white:#fff;
+  --serif:'Shippori Mincho','Noto Sans JP',serif;
+  --sans:'Noto Sans JP','Inter',system-ui,sans-serif;
+  --inter:'Inter','Noto Sans JP',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text2);line-height:1.9;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ========== NAV ========== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:24px 0;transition:all .5s ease;
+}
+.nav.scrolled{
+  background:rgba(250,250,250,.95);
+  backdrop-filter:blur(20px);
+  padding:16px 0;
+  border-bottom:1px solid var(--bg3);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1200px;margin:0 auto;padding:0 40px;
+}
+.nav-logo{
+  font-family:var(--serif);font-size:1.4rem;font-weight:600;
+  color:var(--text);letter-spacing:.08em;
+}
+.nav-links{display:flex;gap:36px}
+.nav-links a{
+  font-size:.8rem;font-weight:400;color:var(--text3);
+  letter-spacing:.08em;transition:color .3s;
+}
+.nav-links a:hover{color:var(--text)}
+
+/* ========== HERO ========== */
+.hero{
+  height:100vh;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;
+}
+.hero-img{
+  position:absolute;inset:0;
+  background:url('images/hero.jpg') center/cover no-repeat;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.5) 100%);
+}
+.hero-content{
+  position:relative;z-index:1;
+  max-width:1200px;margin:0 auto;padding:0 40px 100px;width:100%;
+}
+.hero-tag{
+  font-family:var(--inter);font-size:.7rem;font-weight:400;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(255,255,255,.7);margin-bottom:20px;
+  opacity:0;animation:fadeUp .8s .2s forwards;
+}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,5.5vw,4rem);
+  font-weight:500;color:var(--white);
+  line-height:1.3;margin-bottom:20px;
+  letter-spacing:.03em;
+  opacity:0;animation:fadeUp .8s .4s forwards;
+}
+.hero-sub{
+  font-size:1rem;color:rgba(255,255,255,.75);
+  max-width:480px;line-height:1.9;
+  opacity:0;animation:fadeUp .8s .6s forwards;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ========== STATEMENT ========== */
+.statement{
+  padding:140px 40px;text-align:center;
+  background:var(--white);
+}
+.statement-text{
+  font-family:var(--serif);
+  font-size:clamp(1.1rem,2.5vw,1.5rem);
+  font-weight:400;color:var(--text);
+  line-height:2.2;max-width:700px;margin:0 auto;
+  letter-spacing:.04em;
+}
+
+/* ========== FULLBLEED IMAGE ========== */
+.fullbleed{
+  width:100%;height:70vh;
+  background-position:center;background-size:cover;
+  position:relative;
+}
+.fullbleed-caption{
+  position:absolute;bottom:40px;left:40px;
+  font-family:var(--inter);font-size:.7rem;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);
+}
+
+/* ========== SECTION COMMON ========== */
+.sec{max-width:1200px;margin:0 auto;padding:120px 40px}
+.sec-label{
+  font-family:var(--inter);font-size:.65rem;font-weight:500;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:24px;
+}
+.sec-title{
+  font-family:var(--serif);
+  font-size:clamp(1.6rem,3.5vw,2.4rem);
+  font-weight:500;color:var(--text);
+  line-height:1.4;margin-bottom:20px;
+  letter-spacing:.03em;
+}
+.sec-lead{
+  font-size:.95rem;color:var(--text2);
+  max-width:560px;line-height:2;margin-bottom:64px;
+}
+
+/* ========== SCROLL ANIMATIONS ========== */
+.reveal{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.23,1,.32,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:all .9s cubic-bezier(.23,1,.32,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(50px);transition:all .9s cubic-bezier(.23,1,.32,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ========== SERVICES ========== */
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:40px;
+}
+.sv{
+  padding:40px 0;border-top:1px solid var(--bg3);
+  transition:all .4s ease;
+}
+.sv:hover{padding-left:12px}
+.sv-num{
+  font-family:var(--inter);font-size:.7rem;font-weight:400;
+  color:var(--text3);letter-spacing:.1em;margin-bottom:20px;
+}
+.sv h3{
+  font-family:var(--serif);font-size:1.15rem;font-weight:500;
+  color:var(--text);margin-bottom:12px;letter-spacing:.02em;
+}
+.sv p{font-size:.85rem;color:var(--text2);line-height:1.9}
+
+/* ========== WORKS ========== */
+.work{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  margin-bottom:1px;background:var(--white);
+  min-height:500px;
+}
+.work.reverse .work-img{order:2}
+.work.reverse .work-body{order:1}
+.work-img{
+  background-position:center;background-size:cover;
+  min-height:400px;
+}
+.work-body{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:60px 72px;
+}
+.work-tag{
+  font-family:var(--inter);font-size:.65rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:20px;
+}
+.work-body h3{
+  font-family:var(--serif);font-size:1.5rem;font-weight:500;
+  color:var(--text);margin-bottom:16px;letter-spacing:.02em;line-height:1.5;
+}
+.work-body p{font-size:.9rem;color:var(--text2);line-height:2;margin-bottom:28px}
+.work-techs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.work-tech{
+  padding:4px 14px;border:1px solid var(--bg3);border-radius:50px;
+  font-size:.72rem;font-weight:400;color:var(--text3);
+  letter-spacing:.04em;
+}
+.work-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.82rem;font-weight:500;color:var(--text);
+  letter-spacing:.06em;transition:gap .3s;
+}
+.work-cta:hover{gap:14px}
+.work-cta svg{width:16px;height:16px}
+
+/* ========== FLOW ========== */
+.flow-bg{background:var(--white)}
+.flow-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:48px;
+}
+.fl{text-align:center}
+.fl-num{
+  font-family:var(--inter);font-size:2.4rem;font-weight:300;
+  color:var(--bg3);margin-bottom:20px;line-height:1;
+}
+.fl h4{
+  font-family:var(--serif);font-size:1rem;font-weight:500;
+  color:var(--text);margin-bottom:10px;
+}
+.fl p{font-size:.82rem;color:var(--text3);line-height:1.8}
+
+/* ========== TOOLS ========== */
+.tools{
+  padding:100px 40px;text-align:center;
+  background:var(--text);color:var(--white);
+}
+.tools-label{
+  font-family:var(--inter);font-size:.65rem;font-weight:500;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin-bottom:40px;
+}
+.tools-list{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:16px;
+  max-width:700px;margin:0 auto;
+}
+.tool{
+  padding:10px 28px;border:1px solid rgba(255,255,255,.15);
+  border-radius:50px;font-size:.85rem;font-weight:400;
+  color:rgba(255,255,255,.7);transition:all .3s;
+  letter-spacing:.04em;
+}
+.tool:hover{border-color:rgba(255,255,255,.5);color:var(--white)}
+
+/* ========== CONTACT ========== */
+.contact{
+  text-align:center;padding:140px 40px;
+  background:var(--bg);
+}
+.contact-heading{
+  font-family:var(--serif);
+  font-size:clamp(1.4rem,3vw,2rem);
+  font-weight:500;color:var(--text);
+  margin-bottom:16px;letter-spacing:.03em;
+}
+.contact-sub{
+  font-size:.9rem;color:var(--text2);margin-bottom:48px;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:16px 48px;font-size:.88rem;font-weight:500;
+  font-family:var(--sans);border:none;cursor:pointer;
+  letter-spacing:.06em;transition:all .4s ease;
+}
+.btn-dark{
+  background:var(--text);color:var(--white);
+  border-radius:0;
+}
+.btn-dark:hover{background:#333;transform:translateY(-2px)}
+.btn-outline-dark{
+  background:transparent;color:var(--text);
+  border:1px solid var(--text);border-radius:0;
+}
+.btn-outline-dark:hover{background:var(--text);color:var(--white)}
+.contact-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.social-row{display:flex;gap:20px;justify-content:center}
+.social-icon{
+  width:44px;height:44px;border:1px solid var(--bg3);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;
+}
+.social-icon:hover{border-color:var(--text);background:var(--text)}
+.social-icon:hover svg{color:var(--white)}
+.social-icon svg{width:18px;height:18px;color:var(--text2);transition:color .3s}
+
+/* ========== FOOTER ========== */
+.footer{
+  padding:40px;text-align:center;
+  border-top:1px solid var(--bg3);
+  font-size:.75rem;color:var(--text3);
+  letter-spacing:.06em;
+}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .services-grid{grid-template-columns:1fr}
+  .work{grid-template-columns:1fr}
+  .work.reverse .work-img{order:0}
+  .work.reverse .work-body{order:0}
+  .work-body{padding:48px 32px}
+  .flow-grid{grid-template-columns:repeat(2,1fr);gap:40px}
+}
+@media(max-width:600px){
+  .hero-content{padding:0 24px 60px}
+  .sec{padding:80px 24px}
+  .statement{padding:80px 24px}
+  .flow-grid{grid-template-columns:1fr}
+  .work-img{min-height:280px}
+  .contact-buttons{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">やきいも</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#works">Works</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="top">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tag">AI Creative Partner</p>
+    <h1 class="hero-title">AIの力で、<br>あなたの「やりたい」を<br>形にします。</h1>
+    <p class="hero-sub">業務自動化から動画制作・Web制作まで。<br>AIとの協働で、アイデアを現実に。</p>
+  </div>
+</section>
+
+<!-- ========== STATEMENT ========== -->
+<section class="statement reveal" id="about">
+  <p class="statement-text">
+    <span style="white-space:nowrap">プログラミングの専門教育を受けたエンジニアではありません。</span><br>
+    しかし、AIとの協働によって本格的な成果物を<br>
+    制作しています。<br><br>
+    「作りたい」というアイデアさえあれば、<br>
+    AIの力で実現できる。<br>
+    その橋渡し役として、<br>
+    あなたの「やりたい」を一緒に形にします。
+  </p>
+</section>
+
+<!-- ========== FULLBLEED 1 ========== -->
+<div class="fullbleed reveal" style="background-image:url('images/devices.jpg')">
+  <span class="fullbleed-caption">AI &times; Creativity</span>
+</div>
+
+<!-- ========== SERVICES ========== -->
+<section class="sec" id="services">
+  <p class="sec-label reveal">Services</p>
+  <h2 class="sec-title reveal">提供できること</h2>
+  <p class="sec-lead reveal">AIを活用して、幅広い制作と自動化に対応します。</p>
+  <div class="services-grid">
+    <div class="sv reveal">
+      <p class="sv-num">01</p>
+      <h3>AI業務自動化</h3>
+      <p>手作業の繰り返しをAIで自動化。作業時間を大幅に短縮します。</p>
+    </div>
+    <div class="sv reveal d1">
+      <p class="sv-num">02</p>
+      <h3>SNS動画制作・自動投稿</h3>
+      <p>AI音声・AI音楽を活用したショート動画の制作から、YouTube Shorts・TikTokへの自動投稿まで。</p>
+    </div>
+    <div class="sv reveal d2">
+      <p class="sv-num">03</p>
+      <h3>Webサイト制作</h3>
+      <p>ランディングページやポートフォリオサイトをAIと協働で制作。レスポンシブ対応。</p>
+    </div>
+    <div class="sv reveal">
+      <p class="sv-num">04</p>
+      <h3>チャットBot開発</h3>
+      <p>Discord BotなどのチャットBot開発。AIとの連携機能も実装可能。</p>
+    </div>
+    <div class="sv reveal d1">
+      <p class="sv-num">05</p>
+      <h3>Webスクレイピング</h3>
+      <p>Playwrightを使ったデータ収集の自動化。定期実行にも対応。</p>
+    </div>
+    <div class="sv reveal d2">
+      <p class="sv-num">06</p>
+      <h3>Chrome拡張機能開発</h3>
+      <p>ブラウザ拡張機能の企画から開発まで対応。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FULLBLEED 2 ========== -->
+<div class="fullbleed reveal" style="background-image:url('images/team-work.jpg')">
+  <span class="fullbleed-caption">Works</span>
+</div>
+
+<!-- ========== WORKS ========== -->
+<section id="works" style="background:var(--white)">
+
+  <!-- Work 1 -->
+  <div class="work">
+    <div class="work-img reveal-left" style="background-image:url('images/tech-glow.jpg')"></div>
+    <div class="work-body reveal-right">
+      <p class="work-tag">Work 01</p>
+      <h3>Discord &times; AI連携Bot</h3>
+      <p>スマホからDiscord経由でClaude Code CLIを操作できるBot。マルチエージェント対応、会話巻き戻し機能、セッション管理を搭載。</p>
+      <div class="work-techs">
+        <span class="work-tech">TypeScript</span>
+        <span class="work-tech">Discord.js</span>
+        <span class="work-tech">Claude Code</span>
+      </div>
+      <a href="https://github.com/manntera/chat-agent-bridge" target="_blank" rel="noopener" class="work-cta">
+        GitHubで見る
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Work 2 -->
+  <div class="work reverse">
+    <div class="work-img reveal-right" style="background-image:url('images/retro-tech.jpg')"></div>
+    <div class="work-body reveal-left">
+      <p class="work-tag">Work 02</p>
+      <h3>SNSショート動画<br>全自動パイプライン</h3>
+      <p>記事URLを入力するだけで、AIナレーション音声生成 → 9:16動画レンダリング → YouTube Shorts・TikTokへの自動投稿まで一気通貫で実行。</p>
+      <div class="work-techs">
+        <span class="work-tech">Python</span>
+        <span class="work-tech">ffmpeg</span>
+        <span class="work-tech">Remotion</span>
+        <span class="work-tech">YouTube API</span>
+        <span class="work-tech">TikTok API</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Work 3 -->
+  <div class="work">
+    <div class="work-img reveal-left" style="background-image:url('images/analytics.jpg')"></div>
+    <div class="work-body reveal-right">
+      <p class="work-tag">Work 03</p>
+      <h3>NotebookLM自動化ツール</h3>
+      <p>Webスクレイピングで収集したデータをGoogle NotebookLMに自動取り込み。ノートブックの作成・ソース追加・スライド生成まで自動化。</p>
+      <div class="work-techs">
+        <span class="work-tech">Python</span>
+        <span class="work-tech">Playwright</span>
+        <span class="work-tech">Google NotebookLM</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Work 4 -->
+  <div class="work reverse">
+    <div class="work-img reveal-right" style="background-image:url('images/coding.jpg')"></div>
+    <div class="work-body reveal-left">
+      <p class="work-tag">Work 04</p>
+      <h3>ポートフォリオサイト</h3>
+      <p>このサイト自体もClaude Codeとの協働で制作。デザイン・コーディング・レスポンシブ対応すべてAIの力で完成。</p>
+      <div class="work-techs">
+        <span class="work-tech">HTML</span>
+        <span class="work-tech">CSS</span>
+        <span class="work-tech">JavaScript</span>
+        <span class="work-tech">Claude Code</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ========== TOOLS ========== -->
+<section class="tools reveal">
+  <p class="tools-label">AI Tools</p>
+  <div class="tools-list">
+    <span class="tool">Claude Code</span>
+    <span class="tool">Gemini</span>
+    <span class="tool">NotebookLM</span>
+    <span class="tool">SUNO</span>
+    <span class="tool">Canva</span>
+    <span class="tool">Filmora</span>
+    <span class="tool">Playwright</span>
+  </div>
+</section>
+
+<!-- ========== FULLBLEED 3 ========== -->
+<div class="fullbleed reveal" style="background-image:url('images/minimal-desk.jpg')"></div>
+
+<!-- ========== FLOW ========== -->
+<section class="sec flow-bg">
+  <p class="sec-label reveal">Flow</p>
+  <h2 class="sec-title reveal">お仕事の流れ</h2>
+  <p class="sec-lead reveal">ご相談から納品まで、丁寧にサポートします。</p>
+  <div class="flow-grid">
+    <div class="fl reveal">
+      <p class="fl-num">01</p>
+      <h4>ヒアリング</h4>
+      <p>ご要望・課題を<br>丁寧にお聞きします</p>
+    </div>
+    <div class="fl reveal d1">
+      <p class="fl-num">02</p>
+      <h4>ご提案</h4>
+      <p>最適なAIツールと<br>方法をご提案します</p>
+    </div>
+    <div class="fl reveal d2">
+      <p class="fl-num">03</p>
+      <h4>制作</h4>
+      <p>AIを活用して<br>迅速に制作します</p>
+    </div>
+    <div class="fl reveal d3">
+      <p class="fl-num">04</p>
+      <h4>納品・サポート</h4>
+      <p>納品後の修正にも<br>柔軟に対応します</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact" id="contact">
+  <p class="sec-label reveal" style="text-align:center">Contact</p>
+  <h2 class="contact-heading reveal">まずはお気軽にご相談ください。</h2>
+  <p class="contact-sub reveal">クラウドワークスのメッセージ機能よりお問い合わせいただけます。</p>
+  <div class="contact-buttons reveal">
+    <a href="https://crowdworks.jp/public/employees/6084067" target="_blank" rel="noopener" class="btn btn-dark">クラウドワークスで相談する</a>
+  </div>
+  <div class="social-row reveal">
+    <a href="https://www.tiktok.com/@yakiimo_315" target="_blank" rel="noopener" class="social-icon" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.76 1.52V6.84a4.83 4.83 0 0 1-1-.15z"/></svg>
+    </a>
+    <a href="https://x.com/yakiimo_ai315" target="_blank" rel="noopener" class="social-icon" aria-label="X">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <p>&copy; 2026 やきいも. All rights reserved.</p>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Scroll reveal
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => {
+  revealObserver.observe(el);
+});
+
+// Parallax hero
+let tick = false;
+window.addEventListener('scroll', () => {
+  if (!tick) {
+    requestAnimationFrame(() => {
+      const s = window.scrollY;
+      const img = document.querySelector('.hero-img');
+      if (img) img.style.transform = 'scale(1.05) translateY(' + (s * 0.25) + 'px)';
+      tick = false;
+    });
+    tick = true;
+  }
+});
+</script>
+</body>
+</html>
